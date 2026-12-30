@@ -24,7 +24,7 @@ const Menu = () => {
 
   return (
     <nav
-      className={cn("top-0 left-0  h-screen w-full max-w-480 font-semibold")}
+      className={cn("top-0 left-0  h-screen w-full max-w-480 font-semibold z-3")}
     >
       <div
         ref={navigationRef}
@@ -78,6 +78,7 @@ const Menu = () => {
         </div>
         <ul className="flex flex-col -gap-1">
           {PATHS.map((path, index) => {
+            if (["/blog", "/about", "/music", "/software"].includes(path)) return (<></>)
             return (
               <li key={index} className="relative overflow-clip">
                 <MenuLink>

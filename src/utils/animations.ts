@@ -82,7 +82,7 @@ export namespace Menu {
       .to(navigation, {
         position: "fixed",
         top: "1rem",
-        left: "50%",
+        left: "55%",
         translateX: "-50%",
         width: "40%",
         padding: "1.5rem 2rem",
@@ -117,6 +117,14 @@ export namespace Page {
 }
 
 export namespace Projects {
+  export function getTrailImages(label: string, count: number) {
+    const images: string[] = [];
+    for (let i = 0; i < count; i++) {
+      images.push(`/projects/${label}/trail/${i}.png`);
+    }
+    return images;
+  }
+
   interface HoverAnimationArgs {
     overlay: HTMLDivElement;
     isFromAbove: boolean;
