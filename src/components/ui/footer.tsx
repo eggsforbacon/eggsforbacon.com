@@ -65,7 +65,7 @@ const Footer = () => {
                 <ExternalLink
                   passHref
                   className={socials}
-                  href={"https://co.linkedin.com/samuelhernandezcifuentes--"}
+                  href={"https://www.linkedin.com/in/samuelhernandezcifuentes--/"}
                   target={"_blank"}
                   rel={"noreferrer"}
                 >
