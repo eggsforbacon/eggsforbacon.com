@@ -8,7 +8,7 @@ import { cn } from "@/utils/utils";
 import MenuLink from "./menu-link";
 import TransitionLink from "./transition-link";
 import { Page } from "@/utils/animations";
-import { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { Menu as MenuAnimations } from "@/utils/animations";
 
 const Menu = () => {
@@ -24,11 +24,15 @@ const Menu = () => {
 
   return (
     <nav
-      className={cn("top-0 left-0  h-screen w-full max-w-480 font-semibold z-3")}
+      className={cn(
+        "top-0 left-0  h-screen w-full max-w-480 font-semibold z-3",
+      )}
     >
       <div
         ref={navigationRef}
-        className={cn("fixed justify-between items-center px-16 py-6 flex backdrop-blur-2xl")}
+        className={cn(
+          "fixed justify-between items-center px-16 py-6 flex backdrop-blur-2xl",
+        )}
       >
         <MenuLink boxColor="bg-flamingo">
           <TransitionLink
@@ -78,7 +82,8 @@ const Menu = () => {
         </div>
         <ul className="flex flex-col -gap-1">
           {PATHS.map((path, index) => {
-            if (["/blog", "/about", "/music", "/software"].includes(path)) return (<></>)
+            if (["/blog", "/about", "/music", "/software"].includes(path))
+              return <React.Fragment key={index}></React.Fragment>;
             return (
               <li key={index} className="relative overflow-clip">
                 <MenuLink>
